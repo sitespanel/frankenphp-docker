@@ -1,3 +1,9 @@
 # Waivers for the image scan's gate (fixable HIGH and CRITICAL stop the build).
 # One vulnerability ID per line, each with a comment above it: why it does not apply or why it waits,
 # and `exp:YYYY-MM-DD` after the ID so the waiver ends (at most 30 days). Empty means no waivers.
+
+# node-tar 7.5.22 bundled inside npm (usr/lib/node_modules/npm/node_modules/tar): synchronous stream extraction hangs on a failing
+# entry (GHSA advisory of CVE-2026-140252). Fixed only in tar 8.0.0 (2026-11-28); npm 12.2.3, the newest, still requires tar ^7.5.22.
+# npm extracts packages asynchronously, which the advisory says is not affected, and the effect is a hang, not code execution.
+# Remove this line when an npm release bundles tar 8 (founder decision 2026-12-02).
+CVE-2026-140252 exp:2027-01-01
