@@ -1,0 +1,127 @@
+# Waivers for the image scan's gate (fixable HIGH and CRITICAL stop the build). Each waiver names the files it covers, so a finding in any other file still stops the build.
+# Each entry has a comment above it: why it does not apply or why it waits. `expired_at` ends the waiver (at most 30 days).
+
+vulnerabilities:
+  # node-tar 7.5.22 bundled inside npm (usr/lib/node_modules/npm/node_modules/tar): synchronous stream extraction hangs on a failing
+  # entry (GHSA advisory of CVE-2026-140252). Fixed only in tar 8.0.0 (2026-11-28); npm 12.2.3, the newest, still requires tar ^7.5.22.
+  # npm extracts packages asynchronously, which the advisory says is not affected, and the effect is a hang, not code execution.
+  # Remove this line when an npm release bundles tar 8 (founder decision 2026-12-02).
+  - id: CVE-2026-140252
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  # More node-tar 7.5.22 findings in npm's bundled copy, published 2026-12-02: PAX header parsing, archive framing, memory or CPU exhaustion, a crash on a
+  # bad entry, symlink escapes from the extraction folder, and an async extraction deadlock. Most are fixed only in tar 8.0.x, which is a new API with no
+  # streams: npm 12's package fetcher (pacote) pipes the tarball into tar.x(), so tar 8 cannot be put inside npm (checked in npm 12.2.3's code,
+  # 2026-12-02), and npm 12.2.3, the newest, still requires tar ^7.5.22. An npm package can already run any code it likes through its install scripts,
+  # so a hostile package gains little from these; the images published before carry the same tar. Remove these lines when an npm release bundles
+  # tar 8 (founder decision 2026-12-02).
+  - id: CVE-2026-140234
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140235
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140236
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140238
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140239
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140240
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140241
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140242
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140244
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140245
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140246
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140247
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140248
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140249
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140250
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140251
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  # Five more node-tar findings in npm's bundled copy (published after the entries above, 2026-12-22): denial of service from a hostile archive
+  # (memory exhaustion through very long or deeply nested symlink paths, a decompression bomb, buffering without backpressure). Fixed only in tar 8.0.0;
+  # every npm release (10.9.11, 11.21.3, 12.2.3) still bundles tar 7, and npm 12.2.3 fails with tar 8.1.12 swapped in ("source.once is not a function", tested 2026-12-22).
+  # npm moves to tar 8 with pacote (open pull requests npm/pacote#561 and #578). Remove these entries when an npm release bundles tar 8.
+  - id: CVE-2026-140118
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140119
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140229
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140230
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
+
+  - id: CVE-2026-140231
+    paths:
+      - "usr/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: 2027-01-01
