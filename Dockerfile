@@ -48,7 +48,10 @@ COPY --from=xcaddy /usr/bin/xcaddy /usr/bin/xcaddy
 # needs no tag: nothing imports its caddy package once the --with line is gone,
 # so it never registers.
 # xcaddy builds the Caddy release named here; without CADDY_VERSION it takes the latest one.
-RUN CGO_ENABLED=1 \
+# GOTOOLCHAIN fetches Go 1.27.5 (the builder image ships 1.27.4) for the standard-library fixes of CVE-2026-97050 and CVE-2026-97053, and golang.org/x/net
+# is raised to 0.64.0 for CVE-2026-97044, -97048 and -97049 (scan of 2026-12-22). Drop both once the FrankenPHP builder image carries them.
+RUN GOTOOLCHAIN=go1.27.5 \
+    CGO_ENABLED=1 \
     CADDY_VERSION=v${CADDY_BUILDER_VERSION} \
     XCADDY_SETCAP=1 \
     XCADDY_GO_BUILD_FLAGS="-ldflags='-w -s' -tags=nobadger,nomysql,nopgx,nomercure" \
@@ -56,6 +59,7 @@ RUN CGO_ENABLED=1 \
     CGO_LDFLAGS="$(php-config --ldflags) $(php-config --libs)" \
     xcaddy build \
         --output /usr/local/bin/frankenphp \
+        --replace golang.org/x/net=golang.org/x/net@v0.64.0 \
         --with github.com/dunglas/frankenphp=./ \
         --with github.com/dunglas/frankenphp/caddy=./caddy/ \
         --with github.com/corazawaf/coraza-caddy/v2@v2.6.2 \
