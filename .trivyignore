@@ -7,3 +7,26 @@
 # npm extracts packages asynchronously, which the advisory says is not affected, and the effect is a hang, not code execution.
 # Remove this line when an npm release bundles tar 8 (founder decision 2026-12-02).
 CVE-2026-140252 exp:2027-01-01
+
+# More node-tar 7.5.22 findings in npm's bundled copy, published 2026-12-02: PAX header parsing, archive framing, memory or CPU exhaustion, a crash on a
+# bad entry, symlink escapes from the extraction folder, and an async extraction deadlock. Most are fixed only in tar 8.0.x, which is a new API with no
+# streams: npm 12's package fetcher (pacote) pipes the tarball into tar.x(), so tar 8 cannot be put inside npm (checked in npm 12.2.3's code,
+# 2026-12-02), and npm 12.2.3, the newest, still requires tar ^7.5.22. An npm package can already run any code it likes through its install scripts,
+# so a hostile package gains little from these; the images published before carry the same tar. Remove these lines when an npm release bundles
+# tar 8 (founder decision 2026-12-02).
+CVE-2026-140234 exp:2027-01-01
+CVE-2026-140235 exp:2027-01-01
+CVE-2026-140236 exp:2027-01-01
+CVE-2026-140238 exp:2027-01-01
+CVE-2026-140239 exp:2027-01-01
+CVE-2026-140240 exp:2027-01-01
+CVE-2026-140241 exp:2027-01-01
+CVE-2026-140242 exp:2027-01-01
+CVE-2026-140244 exp:2027-01-01
+CVE-2026-140245 exp:2027-01-01
+CVE-2026-140246 exp:2027-01-01
+CVE-2026-140247 exp:2027-01-01
+CVE-2026-140248 exp:2027-01-01
+CVE-2026-140249 exp:2027-01-01
+CVE-2026-140250 exp:2027-01-01
+CVE-2026-140251 exp:2027-01-01
