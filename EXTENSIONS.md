@@ -147,7 +147,6 @@ These are absent from the images; add them in your own image if you need them.
 | PHP | 8.5.11 (ZTS) | The tag selects the version: 8.3, 8.4 or 8.5. |
 | Composer | 2.10.3 |  |
 | WP-CLI | 2.12.0 | A pinned release, checked against its published SHA-256 at build time (`WP_CLI_VERSION`, `WP_CLI_SHA256`). |
-| Node.js / npm | 24.21.0 / 11.19.0 | Major version set by the `NODE_VERSION` build argument (default 24). |
 | MariaDB client | 12.3.3 | From MariaDB's own apt repository (series set by `MARIADB_SERIES`; the repository key is checked against a pinned fingerprint). The `mysql`, `mysqldump`, `mysqlcheck`, `mysqladmin`, `mysqlimport` and `mysqlshow` commands are small wrappers for the `mariadb*` tools, which run under their own names so that no "Deprecated program name" notice is printed. There is no MySQL client. |
 | ImageMagick | 7.1.1-43 |  |
 | ffmpeg | 7.1.5 |  |
@@ -188,7 +187,6 @@ List them in any image with `frankenphp list-modules --versions`.
 |---|---|---|
 | `PHP_VERSION` | `8.4` | PHP branch: 8.3, 8.4 or 8.5 |
 | `DEBIAN_RELEASE` | `trixie` | `trixie` (the only one built) or `bookworm` for a PHP version without a trixie base image |
-| `NODE_VERSION` | `24` | Node.js major version |
 | `MARIADB_SERIES` | `12.3` | MariaDB client series |
 | `MARIADB_KEY_FPR` | pinned | Expected fingerprint of MariaDB's release signing key |
 | `WP_CLI_VERSION`, `WP_CLI_SHA256` | `2.12.0`, pinned | WP-CLI release and its checksum |

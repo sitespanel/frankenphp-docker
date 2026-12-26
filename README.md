@@ -18,7 +18,6 @@ The images are built by GitHub Actions and published to the GitHub Container Reg
 | **PHP extensions** | Few built-in | 50+ pre-installed (Redis, MongoDB, Imagick, PostgreSQL, OpenTelemetry, etc.) |
 | **Composer** | ❌ | ✅ Latest |
 | **WP-CLI** | ❌ | ✅ Latest |
-| **Node.js** | ❌ | ✅ v24 (configurable) |
 | **MariaDB client** | ❌ | ✅ `mariadb` tools, also as `mysql`, `mysqldump` |
 | **Ready to deploy** | Needs setup | `docker compose up` and you're running |
 
@@ -124,7 +123,6 @@ FrankenPHP is 1.14.0 on Caddy 2.11.9. Every module is pinned to an explicit vers
 
 *   **Composer**: The standard PHP dependency manager.
 *   **WP-CLI**: The official command-line tool for WordPress.
-*   **Node.js**: v24.x, for frontend asset compilation and other tasks.
 *   **MariaDB client**: `mariadb`, `mariadb-dump` and the rest, also linked as `mysql` and `mysqldump`.
 *   **Not included**: `supervisor` and `cron`; run workers and schedulers as separate containers.
 *   **Other Tools**: `curl`, `gosu`, `unzip`, `zip`, `ffmpeg`.
@@ -149,9 +147,6 @@ A: Since we use the `mlocati/php-extension-installer` utility, you can easily in
 FROM ghcr.io/sitespanel/frankenphp:8.4
 RUN install-php-extensions my-custom-extension
 ```
-
-**Q: Why Node.js v24?**
-A: We prioritize stability and long-term support. Node.js 24 is excellent for modern build tooling like Vite, Webpack, or TailwindCSS. You can customize the Node.js version at build time with the `NODE_VERSION` build arg.
 
 **Q: How do I manage queues or background processes?**
 A: Run them as separate containers from the same image with their own command; the images no longer include `supervisor` or `cron`.
@@ -188,4 +183,4 @@ If you have suggestions, find a bug, or want to request a new extension, please 
 
 ## Licence
 
-MIT for this repository's build files ([LICENSE](LICENSE)). The image packages FrankenPHP (MIT), Caddy and its modules (Caddy is Apache-2.0; each module keeps its own licence), PHP (the PHP License 3.01), its extensions, Node.js and Debian packages, each under its own licence (`/usr/share/doc/*/copyright` in the image for the Debian ones).
+MIT for this repository's build files ([LICENSE](LICENSE)). The image packages FrankenPHP (MIT), Caddy and its modules (Caddy is Apache-2.0; each module keeps its own licence), PHP (the PHP License 3.01), its extensions and Debian packages, each under its own licence (`/usr/share/doc/*/copyright` in the image for the Debian ones).
