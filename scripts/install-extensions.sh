@@ -40,6 +40,10 @@ EXTENSIONS_TO_INSTALL=$(awk -v version="$PHP_VERSION" '
     }
 ' "$INSTALLABLE_FILE" "$SUPPORTED_FILE" | xargs)
 
+# redis 6.4.0 (2026-12-22) does not build: its configure turns phpser support on and finds no header. Take this pin out once a release builds.
+EXTENSIONS_TO_INSTALL=" $EXTENSIONS_TO_INSTALL "
+EXTENSIONS_TO_INSTALL=$(echo "${EXTENSIONS_TO_INSTALL/ redis / redis-6.3.0 }" | xargs)
+
 if [ -n "$EXTENSIONS_TO_INSTALL" ]; then
     echo "Installing: $EXTENSIONS_TO_INSTALL"
     install-php-extensions $EXTENSIONS_TO_INSTALL
