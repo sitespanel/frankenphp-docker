@@ -1,7 +1,5 @@
 # Use a build-time argument to specify the PHP version. Defaulting to 8.4
 ARG PHP_VERSION=8.4
-# Use a build-time argument to specify the Node.js version. Defaulting to 24.
-ARG NODE_VERSION=24
 # Debian release of the base image. Only trixie is built; use bookworm here only
 # for a PHP version whose base image has no trixie variant.
 ARG DEBIAN_RELEASE=trixie
@@ -81,7 +79,7 @@ RUN GOTOOLCHAIN=go1.27.5 \
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION}-${DEBIAN_RELEASE} AS runner
 
 LABEL org.opencontainers.image.title="frankenphp" \
-      org.opencontainers.image.description="FrankenPHP with a custom Caddy build, 51 PHP extensions, Composer, WP-CLI, the MariaDB client and Node.js" \
+      org.opencontainers.image.description="FrankenPHP with a custom Caddy build, 51 PHP extensions, Composer, WP-CLI and the MariaDB client" \
       org.opencontainers.image.source="https://github.com/sitespanel/frankenphp-docker" \
       org.opencontainers.image.licenses="MIT AND Apache-2.0 AND PHP-3.01"
 
@@ -90,7 +88,6 @@ COPY --from=builder /usr/local/bin/frankenphp /usr/local/bin/frankenphp
 
 # Re-declare ARGs to be available in subsequent build stages
 ARG PHP_VERSION
-ARG NODE_VERSION
 ARG DEBIAN_RELEASE
 ARG MARIADB_SERIES
 ARG MARIADB_KEY_FPR
@@ -112,7 +109,7 @@ RUN set -eu; \
     php -r 'exit(version_compare(PHP_VERSION, $argv[1], ">=") ? 0 : 1);' "$min" \
       || { echo "PHP $(php -r 'echo PHP_VERSION;') is below the fixed release ${min}"; exit 1; }
 
-# ==> 3. Install System Dependencies & Node.js <==
+# ==> 3. Install System Dependencies <==
 # The MariaDB client comes from MariaDB's own repository, whose key is checked
 # against a pinned fingerprint. MariaDB 11.8 and later ship no mysql-named
 # commands, so small wrappers run the mariadb tools under their own names (a
@@ -153,9 +150,6 @@ RUN set -eux; \
         printf '#!/bin/bash\nexec -a %s /usr/bin/%s "$@"\n' "${t#*:}" "${t#*:}" > "/usr/bin/${t%%:*}"; \
         chmod 0755 "/usr/bin/${t%%:*}"; \
     done; \
-    curl -fsSL https://deb.nodesource.com/setup_${NODE_VERSION}.x | bash -; \
-    apt-get install -y --no-install-recommends nodejs; \
-    npm install -g --no-fund --no-audit npm@12.2.3; \
     rm -rf /var/lib/apt/lists/*
 
 # ==> 4. Install PHP Extensions <==
