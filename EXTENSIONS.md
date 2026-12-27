@@ -7,7 +7,9 @@ docker run --rm ghcr.io/sitespanel/frankenphp:8.5-trixie php -m          # loade
 docker run --rm ghcr.io/sitespanel/frankenphp:8.5-trixie php --ri redis  # one extension's details
 ```
 
-**86 extensions are loaded** by default: 35 compiled into PHP (core) and 51 installed on top (each has an `.ini` file in `/usr/local/etc/php/conf.d/`).
+**84 extensions are loaded** by default: 35 compiled into PHP (core) and 49 installed on top (each has an `.ini` file in `/usr/local/etc/php/conf.d/`).
+
+`http` (pecl_http) is left out: with it, FrankenPHP crashes with a segmentation fault when its configuration is reloaded (seen with 1.14.0 and PHP 8.4). `raphf`, which only it used, goes with it.
 
 ## Core extensions
 
@@ -73,7 +75,6 @@ Added to the official image with [`install-php-extensions`](https://github.com/m
 | `gettext` | 8.5.11 | Message translation through gettext. |
 | `gmp` | 8.5.11 | Arbitrary-size integers through GNU MP. |
 | `gnupg` | 1.5.4 | Encryption and signing through GnuPG. |
-| `http` | 4.3.1 | Extended HTTP client and server utilities (PECL `http`, `pecl_http`). Needs `raphf`. |
 | `igbinary` | 3.2.17RC1 | Compact binary serializer, also usable by `redis`, `memcached` and `apcu`. |
 | `imagick` | 3.8.1 | Image processing through ImageMagick. |
 | `inotify` | 3.0.1 | Watches files and directories for changes (Linux). |
@@ -92,7 +93,6 @@ Added to the official image with [`install-php-extensions`](https://github.com/m
 | `pdo_pgsql` | 8.5.11 | PostgreSQL driver for PDO. |
 | `pgsql` | 8.5.11 | PostgreSQL client interface. |
 | `pspell` | 1.0.1 | Spell-checking through pspell/aspell. |
-| `raphf` | 2.0.2 | Resource and persistent handle factory; a dependency of `http`. |
 | `redis` | 6.3.0 | Redis and Valkey client (phpredis). |
 | `shmop` | 8.5.11 | Shared-memory blocks. |
 | `soap` | 8.5.11 | SOAP client and server. |
@@ -145,7 +145,7 @@ These are absent from the images; add them in your own image if you need them.
 | Tool | Version | Notes |
 |---|---|---|
 | PHP | 8.5.11 (ZTS) | The tag selects the version: 8.3, 8.4 or 8.5. |
-| Composer | 2.10.3 |  |
+| Composer | 2.11.4 |  |
 | WP-CLI | 2.12.0 | A pinned release, checked against its published SHA-256 at build time (`WP_CLI_VERSION`, `WP_CLI_SHA256`). |
 | MariaDB client | 12.3.3 | From MariaDB's own apt repository (series set by `MARIADB_SERIES`; the repository key is checked against a pinned fingerprint). The `mysql`, `mysqldump`, `mysqlcheck`, `mysqladmin`, `mysqlimport` and `mysqlshow` commands are small wrappers for the `mariadb*` tools, which run under their own names so that no "Deprecated program name" notice is printed. There is no MySQL client. |
 | ImageMagick | 7.1.1-43 |  |
@@ -159,15 +159,15 @@ These are absent from the images; add them in your own image if you need them.
 
 | Component | Version |
 |---|---|
-| FrankenPHP | 1.14.0 |
+| FrankenPHP | 1.14.3 |
 | Caddy | 2.11.9 |
 
 The `frankenphp` binary is a custom build made with `xcaddy` (Go build tags `nobadger,nomysql,nopgx,nomercure`; the Mercure hub is left out). It keeps the file capability `cap_net_bind_service=ep`, so a container that drops all capabilities must add `NET_BIND_SERVICE` back. These Caddy modules are compiled in, each pinned to an explicit version in the Dockerfile:
 
 | Module | Version | Purpose |
 |---|---|---|
-| `http.handlers.waf` (Coraza) | 2.6.2 | Web application firewall |
-| `http.handlers.cache` and `admin.api.souin` (Souin) | 1.7.9 | HTTP cache |
+| `http.handlers.waf` (Coraza) | 2.7.1 | Web application firewall |
+| `http.handlers.cache` and `admin.api.souin` (Souin) | 1.7.10 | HTTP cache |
 | `storages.cache.redis`, `.otter`, `.simplefs` | 0.0.20 | Souin storage back ends |
 | `http.handlers.defender` | 0.10.1 | IP and range blocking |
 | `http.handlers.rate_limit` | 0.1.0 | Rate limiting |
@@ -190,6 +190,6 @@ List them in any image with `frankenphp list-modules --versions`.
 | `MARIADB_SERIES` | `12.3` | MariaDB client series |
 | `MARIADB_KEY_FPR` | pinned | Expected fingerprint of MariaDB's release signing key |
 | `WP_CLI_VERSION`, `WP_CLI_SHA256` | `2.12.0`, pinned | WP-CLI release and its checksum |
-| `FRANKENPHP_VERSION` | `1.14.0` | FrankenPHP release of the builder and runner images |
+| `FRANKENPHP_VERSION` | `1.14.3` | FrankenPHP release of the builder and runner images |
 | `CADDY_BUILDER_VERSION` | `2.11.9` | Caddy release of the `xcaddy` builder and of the Caddy it builds |
-| `SOUIN_VERSION` | `v1.7.9` | Souin release built into the binary |
+| `SOUIN_VERSION` | `v1.7.10` | Souin release built into the binary |

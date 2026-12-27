@@ -6,11 +6,11 @@ ARG DEBIAN_RELEASE=trixie
 # FrankenPHP release of the base images, the builder and the runner alike, so the binary is built
 # on the same release it runs on (dunglas/frankenphp 1.13 and later
 # reload a changed config that contains php_server without crashing).
-ARG FRANKENPHP_VERSION=1.14.0
+ARG FRANKENPHP_VERSION=1.14.3
 # Caddy release of the xcaddy builder; it matches the Caddy inside that FrankenPHP line.
 ARG CADDY_BUILDER_VERSION=2.11.9
 # Souin release built into the binary; each build otherwise takes the latest.
-ARG SOUIN_VERSION=v1.7.9
+ARG SOUIN_VERSION=v1.7.10
 # MariaDB release series of the client tools, installed from MariaDB's own apt
 # repository (the Debian client is older and conflicts with the official one).
 ARG MARIADB_SERIES=12.3
@@ -58,9 +58,10 @@ RUN GOTOOLCHAIN=go1.27.5 \
     xcaddy build \
         --output /usr/local/bin/frankenphp \
         --replace golang.org/x/net=golang.org/x/net@v0.64.0 \
+        --replace github.com/corazawaf/coraza/v3=github.com/corazawaf/coraza/v3@v3.9.0 \
         --with github.com/dunglas/frankenphp=./ \
         --with github.com/dunglas/frankenphp/caddy=./caddy/ \
-        --with github.com/corazawaf/coraza-caddy/v2@v2.6.2 \
+        --with github.com/corazawaf/coraza-caddy/v2@v2.7.1 \
         --with pkg.jsn.cam/caddy-defender@v0.10.1 \
         --with github.com/mholt/caddy-ratelimit@v0.1.0 \
         --with github.com/dunglas/caddy-cbrotli@v1.0.1 \
@@ -79,12 +80,15 @@ RUN GOTOOLCHAIN=go1.27.5 \
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION}-${DEBIAN_RELEASE} AS runner
 
 LABEL org.opencontainers.image.title="frankenphp" \
-      org.opencontainers.image.description="FrankenPHP with a custom Caddy build, 51 PHP extensions, Composer, WP-CLI and the MariaDB client" \
+      org.opencontainers.image.description="FrankenPHP with a custom Caddy build, 49 PHP extensions, Composer, WP-CLI and the MariaDB client" \
       org.opencontainers.image.source="https://github.com/sitespanel/frankenphp-docker" \
       org.opencontainers.image.licenses="MIT AND Apache-2.0 AND PHP-3.01"
 
 # Copy the custom-built FrankenPHP binary from the builder stage
 COPY --from=builder /usr/local/bin/frankenphp /usr/local/bin/frankenphp
+# No file capability on the binary: SitesPanel runs FrankenPHP unprivileged on port 8080 with every capability dropped and no-new-privileges, and the
+# kernel refuses to run a binary whose file capability is outside the bounding set. Binding a low port as a non-root user needs it set again.
+RUN setcap -r /usr/local/bin/frankenphp 2>/dev/null || true; ! getcap /usr/local/bin/frankenphp | grep -q cap_
 
 # Re-declare ARGs to be available in subsequent build stages
 ARG PHP_VERSION
@@ -163,7 +167,7 @@ RUN chmod +x /usr/local/bin/install-extensions.sh && \
     rm /tmp/installable-extensions /tmp/supported-extensions
 
 # ==> 5. Install Global PHP Tools <==
-COPY --from=composer:2.10.3 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.4 /usr/bin/composer /usr/local/bin/composer
 # (a pinned release, verified against its published SHA-256)
 RUN set -eux; \
     curl -fsSL -o /usr/local/bin/wp "https://github.com/wp-cli/wp-cli/releases/download/v${WP_CLI_VERSION}/wp-cli-${WP_CLI_VERSION}.phar"; \

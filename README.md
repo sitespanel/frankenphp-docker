@@ -92,7 +92,7 @@ These images come with a wide range of pre-installed components to minimize setu
 
 The `frankenphp` binary is custom-compiled with the following additional Caddy modules:
 
-*   **coraza** (v2.6.2): OWASP Coraza WAF — ModSecurity/SecLang compatible, with the OWASP Core
+*   **coraza** (v2.7.1): OWASP Coraza WAF — ModSecurity/SecLang compatible, with the OWASP Core
     Rule Set compiled into the binary. Use `load_owasp_crs` and the `@`-prefixed include
     paths; there are no rule files to download or mount. Requires `order coraza_waf first`
     in the global options.
@@ -101,11 +101,11 @@ The `frankenphp` binary is custom-compiled with the following additional Caddy m
 *   **rate_limit** (v0.1.0): Sliding-window rate limiting, multiple zones, keyed on any request
     placeholder. Ordered before `basic_auth` by default.
 *   **cbrotli** (v1.0.1): Brotli compression support.
-*   **souin** (v1.7.9): HTTP Cache.
+*   **souin** (v1.7.10): HTTP Cache.
 *   **DNS Challenge Providers**: `vultr`, `azure`, `googleclouddns`, `digitalocean`, `cloudflare`, `route53`.
 *   **Souin Storage Providers** (v0.0.20): `go-redis`, `otter`, `simplefs`.
 
-FrankenPHP is 1.14.0 on Caddy 2.11.9. Every module is pinned to an explicit version in the `Dockerfile`; the exact versions are listed in [EXTENSIONS.md](EXTENSIONS.md).
+FrankenPHP is 1.14.3 on Caddy 2.11.9. Every module is pinned to an explicit version in the `Dockerfile`; the exact versions are listed in [EXTENSIONS.md](EXTENSIONS.md).
 
 ### PHP Extensions
 

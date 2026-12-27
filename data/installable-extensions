@@ -14,7 +14,6 @@ gd
 gettext
 gmp
 gnupg
-http
 igbinary
 imagick
 inotify
@@ -34,7 +33,6 @@ pdo_mysql
 pdo_pgsql
 pgsql
 pspell
-raphf
 redis
 shmop
 soap
