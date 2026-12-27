@@ -7,7 +7,9 @@ docker run --rm ghcr.io/sitespanel/frankenphp:8.5-trixie php -m          # loade
 docker run --rm ghcr.io/sitespanel/frankenphp:8.5-trixie php --ri redis  # one extension's details
 ```
 
-**86 extensions are loaded** by default: 35 compiled into PHP (core) and 51 installed on top (each has an `.ini` file in `/usr/local/etc/php/conf.d/`).
+**84 extensions are loaded** by default: 35 compiled into PHP (core) and 49 installed on top (each has an `.ini` file in `/usr/local/etc/php/conf.d/`).
+
+`http` (pecl_http) is left out: with it, FrankenPHP crashes with a segmentation fault when its configuration is reloaded (seen with 1.14.0 and PHP 8.4). `raphf`, which only it used, goes with it.
 
 ## Core extensions
 
@@ -73,7 +75,6 @@ Added to the official image with [`install-php-extensions`](https://github.com/m
 | `gettext` | 8.5.11 | Message translation through gettext. |
 | `gmp` | 8.5.11 | Arbitrary-size integers through GNU MP. |
 | `gnupg` | 1.5.4 | Encryption and signing through GnuPG. |
-| `http` | 4.3.1 | Extended HTTP client and server utilities (PECL `http`, `pecl_http`). Needs `raphf`. |
 | `igbinary` | 3.2.17RC1 | Compact binary serializer, also usable by `redis`, `memcached` and `apcu`. |
 | `imagick` | 3.8.1 | Image processing through ImageMagick. |
 | `inotify` | 3.0.1 | Watches files and directories for changes (Linux). |
@@ -92,7 +93,6 @@ Added to the official image with [`install-php-extensions`](https://github.com/m
 | `pdo_pgsql` | 8.5.11 | PostgreSQL driver for PDO. |
 | `pgsql` | 8.5.11 | PostgreSQL client interface. |
 | `pspell` | 1.0.1 | Spell-checking through pspell/aspell. |
-| `raphf` | 2.0.2 | Resource and persistent handle factory; a dependency of `http`. |
 | `redis` | 6.3.0 | Redis and Valkey client (phpredis). |
 | `shmop` | 8.5.11 | Shared-memory blocks. |
 | `soap` | 8.5.11 | SOAP client and server. |

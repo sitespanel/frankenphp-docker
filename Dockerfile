@@ -79,7 +79,7 @@ RUN GOTOOLCHAIN=go1.27.5 \
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION}-${DEBIAN_RELEASE} AS runner
 
 LABEL org.opencontainers.image.title="frankenphp" \
-      org.opencontainers.image.description="FrankenPHP with a custom Caddy build, 51 PHP extensions, Composer, WP-CLI and the MariaDB client" \
+      org.opencontainers.image.description="FrankenPHP with a custom Caddy build, 49 PHP extensions, Composer, WP-CLI and the MariaDB client" \
       org.opencontainers.image.source="https://github.com/sitespanel/frankenphp-docker" \
       org.opencontainers.image.licenses="MIT AND Apache-2.0 AND PHP-3.01"
 
