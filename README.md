@@ -92,7 +92,7 @@ These images come with a wide range of pre-installed components to minimize setu
 
 The `frankenphp` binary is custom-compiled with the following additional Caddy modules:
 
-*   **coraza** (v2.6.2): OWASP Coraza WAF — ModSecurity/SecLang compatible, with the OWASP Core
+*   **coraza** (v2.7.1): OWASP Coraza WAF — ModSecurity/SecLang compatible, with the OWASP Core
     Rule Set compiled into the binary. Use `load_owasp_crs` and the `@`-prefixed include
     paths; there are no rule files to download or mount. Requires `order coraza_waf first`
     in the global options.
