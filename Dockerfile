@@ -85,6 +85,9 @@ LABEL org.opencontainers.image.title="frankenphp" \
 
 # Copy the custom-built FrankenPHP binary from the builder stage
 COPY --from=builder /usr/local/bin/frankenphp /usr/local/bin/frankenphp
+# No file capability on the binary: SitesPanel runs FrankenPHP unprivileged on port 8080 with every capability dropped and no-new-privileges, and the
+# kernel refuses to run a binary whose file capability is outside the bounding set. Binding a low port as a non-root user needs it set again.
+RUN setcap -r /usr/local/bin/frankenphp 2>/dev/null || true; ! getcap /usr/local/bin/frankenphp | grep -q cap_
 
 # Re-declare ARGs to be available in subsequent build stages
 ARG PHP_VERSION
