@@ -6,11 +6,11 @@ ARG DEBIAN_RELEASE=trixie
 # FrankenPHP release of the base images, the builder and the runner alike, so the binary is built
 # on the same release it runs on (dunglas/frankenphp 1.13 and later
 # reload a changed config that contains php_server without crashing).
-ARG FRANKENPHP_VERSION=1.14.0
+ARG FRANKENPHP_VERSION=1.14.3
 # Caddy release of the xcaddy builder; it matches the Caddy inside that FrankenPHP line.
 ARG CADDY_BUILDER_VERSION=2.11.9
 # Souin release built into the binary; each build otherwise takes the latest.
-ARG SOUIN_VERSION=v1.7.9
+ARG SOUIN_VERSION=v1.7.10
 # MariaDB release series of the client tools, installed from MariaDB's own apt
 # repository (the Debian client is older and conflicts with the official one).
 ARG MARIADB_SERIES=12.3
